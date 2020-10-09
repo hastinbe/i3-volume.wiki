@@ -37,7 +37,7 @@ bindsym XF86AudioMute        exec $volumepath/volume -am -t $statuscmd -u $statu
 
 ### Restart i3
 
-It's important to note that `exec` will not be executed when [i3wm] is reloaded (such as with `mod+Shift+r`, so the `tail` command that we added first will not run! You have to either completely restart your [i3wm]..
+It's important to note that `exec` will not be executed when [i3wm] is reloaded (such as with `mod+Shift+r`, so the `tail` command that we added will not run! You have to completely restart [i3wm] or try the temporary workaround below.
 
 #### Unable to restart your i3wm session
 
