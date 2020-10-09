@@ -13,7 +13,7 @@ In your `~/.config/i3/config` append the following:
 
 ### Modify the i3-volume commands
 
-The `i3-volume` commands in your i3 config need to be modified. Choose one of the options below depending on your setup:
+The `i3-volume` commands in your `~/.config/i3/config` need to be modified as well. Choose one of the options below depending on your setup:
 
 #### PulseAudio
 
