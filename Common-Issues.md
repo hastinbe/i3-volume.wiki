@@ -23,3 +23,5 @@ Change `icon_path` in your `~/.config/dunst/dunstrc` to a path containing larger
 [alsa-utils]: https://alsa.opensrc.org/Alsa-utils
 [pulseaudio-utils]: https://www.freedesktop.org/wiki/Software/PulseAudio/
 [dunst]: https://dunst-project.org
+[notify-osd]: https://launchpad.net/notify-osd
+
