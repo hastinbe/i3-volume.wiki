@@ -2,7 +2,7 @@
 
 `i3-volume` supports a different methods of displaying on-screen notifications for volume changes.
 
-The standard and recommended method is with a [libnotify] compatible notification daemon such as [notify-osd] and [dunst]. Some alternatives include [xob] and [xosd]. [xob] which is lightweight and has minimal dependencies, and likewise has a limited subset of features (such as the current lack of support for icons). [xosd] is another lightweight alternative with a limited feature set, but is also very customizable.
+The standard and recommended method is with a [libnotify] compatible notification daemon such as [notify-osd] and [dunst]. Some alternatives include [xob] and [xosd]. [xob] which is lightweight and has minimal dependencies, and likewise has a limited subset of features (such as the current lack of support for icons). [xosd] is another lightweight alternative with a limited feature set, but is also very customizable. [herbe] is a minimal, lightweight, daemon-less program for displaying on-screen notifications without the need for D-Bus.
 
 ### Examples
 
