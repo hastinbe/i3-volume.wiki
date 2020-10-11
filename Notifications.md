@@ -8,11 +8,11 @@ The standard and recommended method is with a [libnotify] compatible notificatio
 
 | [notify-osd] | [dunst] | [xob] |
 | ------------ | ------- | ----- |
-| ![notify-osd notifications](https://user-images.githubusercontent.com/195790/95647280-c3558780-0b00-11eb-987e-5924f2522bdb.png) | ![dunst notifications](https://user-images.githubusercontent.com/195790/95647273-afaa2100-0b00-11eb-8e2c-eb3eede89d7c.png) | ![xob notifications](https://user-images.githubusercontent.com/195790/95647285-d0727680-0b00-11eb-9600-56e4371b9a58.png) |
+| [[images/notify-osd.png]] | [[images/dunst.png]] | [[images/xob.png]] |
 
-| [xosd] |
-| ------ |
-| ![xosd notifications](https://user-images.githubusercontent.com/195790/95656224-60371580-0b3f-11eb-9463-54698dadfd44.png) |
+| [xosd] | [herbe] |
+| ------ | ------- |
+| [[images/xosd.png]] | [[images/herbe.png]]
 
 If you are using [dunst], you may optionally choose to use `dunstify` instead of `notify-send` by specifying the `-y` option.
 
@@ -24,6 +24,10 @@ If you are using [dunst], you may optionally choose to use `dunstify` instead of
 
 [Read the wiki](https://github.com/hastinbe/i3-volume/wiki/Usage-with-XOSD).
 
+## Using herbe
+
+[Read the wiki](https://github.com/hastinbe/i3-volume/wiki/Usage-with-herbe).
+
 ### Expiration / Timeout
 
 Expiration time of notifications for [libnotify]-compatible daemons can be specified using the `-e <time_in_milliseconds>` option. Default is 1500 ms. (Ubuntu's Notify OSD and GNOME Shell both ignore the expiration parameter.) It can also be used with [xosd].
@@ -31,6 +35,7 @@ Expiration time of notifications for [libnotify]-compatible daemons can be speci
 With [xob] you can't specify the expiration with `i3-volume`, instead you must specify the timeout on the `xob` binary itself with the `-t` option.
 
 [dunst]: https://dunst-project.org
+[herbe]: https://github.com/dudik/herbe
 [libnotify]: https://developer.gnome.org/libnotify
 [notify-osd]: https://launchpad.net/notify-osd
 [xob]: https://github.com/florentc/xob
