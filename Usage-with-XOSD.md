@@ -1,6 +1,6 @@
 `i3-volume` can be used with [XOSD] notifications. XOSD is a library for displaying an on-screen display on your X display. Setup is simple and straight forward and requires little modification to your `i3-volume` commands. 
 
-![xosd notifications](https://user-images.githubusercontent.com/195790/95656224-60371580-0b3f-11eb-9463-54698dadfd44.png)
+[[images/xosd.png]]
 
 ### Example with PulseAudio
 ```
