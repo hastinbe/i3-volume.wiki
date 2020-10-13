@@ -6,23 +6,6 @@
 * [pulseaudio-utils] - if using PulseAudio
 * [alsa-utils] - if using amixer
 
-### Optional / Supported
-
-##### Desktop environments
-
-* [i3wm] - a tiling window manager designed for X11
-
-##### Notification methods
-
-* [notify-osd] - Canonical's on-screen-display notification agent
-* [dunst] - a customizeable and lightweight notification daemon
-* [xob] - a lightweight configurable overlay bar for X11
-
-##### Status bars
-
-* [i3blocks] - i3blocks is a highly flexible status line generator for status bars
-* [i3status] - a small status bar for i3bar, dzen2, xmobar or similar programs
-
 ### Arch Linux
 
 Arch Linux users may find PKGBUILD in [aur].
@@ -49,6 +32,10 @@ cat i3volume-alsa.conf >> ~/.config/i3/config
 ```
 
 Reload [i3wm] by pressing `mod+Shift+r` and use the volume keys on your keyboard.
+
+### Notifications
+
+`i3-volume` supports several different programs for on-screen notifications. [See the list](Notifications)
 
 [alsa-utils]: https://alsa.opensrc.org/Alsa-utils
 [aur]: https://aur.archlinux.org/packages/i3-volume/
