@@ -10,7 +10,7 @@
 
 Arch Linux users may find PKGBUILD in [aur].
 
-### Manual setup for i3wm
+### Manual setup for [i3wm]
 
 Clone this repository:
 ``` bash
@@ -35,15 +35,12 @@ Reload [i3wm] by pressing `mod+Shift+r` and use the volume keys on your keyboard
 
 ### Notifications
 
-`i3-volume` supports several different programs for on-screen notifications. [See the list](Notifications)
+`i3-volume` supports several different programs for on-screen notifications. Including but not limited to [dunst] and [notify-osd]. [Read more](Notifications)
 
 [alsa-utils]: https://alsa.opensrc.org/Alsa-utils
 [aur]: https://aur.archlinux.org/packages/i3-volume/
 [dunst]: https://dunst-project.org
-[i3blocks]: https://github.com/vivien/i3blocks
-[i3status]: https://github.com/i3/i3status
 [i3wm]: https://i3wm.org
 [notify-osd]: https://launchpad.net/notify-osd
 [pulseaudio-utils]: https://www.freedesktop.org/wiki/Software/PulseAudio/
-[xob]: https://github.com/florentc/xob
 
