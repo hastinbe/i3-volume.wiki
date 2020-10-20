@@ -20,9 +20,9 @@ The `i3-volume` commands in your `~/.config/i3/config` need to be modified as we
 Based on the example [PulseAudio configuration]:
 
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -i $volumestep -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
-bindsym XF86AudioLowerVolume exec $volumepath/volume -d $volumestep -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
-bindsym XF86AudioMute        exec $volumepath/volume -m -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -t $statuscmd -u $statussig -o xob up $volumestep >> /tmp/xobpipe
+bindsym XF86AudioLowerVolume exec $volumepath/volume -t $statuscmd -u $statussig -o xob down $volumestep >> /tmp/xobpipe
+bindsym XF86AudioMute        exec $volumepath/volume -t $statuscmd -u $statussig -o xob mute >> /tmp/xobpipe
 ```
 
 ### amixer
@@ -30,9 +30,9 @@ bindsym XF86AudioMute        exec $volumepath/volume -m -t $statuscmd -u $status
 Based on the example [amixer configuration]:
 
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -a -i $volumestep -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
-bindsym XF86AudioLowerVolume exec $volumepath/volume -a -d $volumestep -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
-bindsym XF86AudioMute        exec $volumepath/volume -am -t $statuscmd -u $statussig -o xob >> /tmp/xobpipe
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -a -t $statuscmd -u $statussig -o xob up $volumestep >> /tmp/xobpipe
+bindsym XF86AudioLowerVolume exec $volumepath/volume -a -t $statuscmd -u $statussig -o xob down $volumestep >> /tmp/xobpipe
+bindsym XF86AudioMute        exec $volumepath/volume -a -t $statuscmd -u $statussig -o xob mute >> /tmp/xobpipe
 ```
 
 ### Restart i3

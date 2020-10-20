@@ -4,16 +4,16 @@
 
 ### Example with PulseAudio
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -n -i $volumestep -t $statuscmd -u $statussig -N xosd
-bindsym XF86AudioLowerVolume exec $volumepath/volume -n -d $volumestep -t $statuscmd -u $statussig -N xosd
-bindsym XF86AudioMute        exec $volumepath/volume -mn -t $statuscmd -u $statussig -N xosd
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -n -t $statuscmd -u $statussig -N xosd up $volumestep
+bindsym XF86AudioLowerVolume exec $volumepath/volume -n -t $statuscmd -u $statussig -N xosd down $volumestep
+bindsym XF86AudioMute        exec $volumepath/volume -n -t $statuscmd -u $statussig -N xosd mute
 ```
 
 ### Example with amixer
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -an -i $volumestep -t $statuscmd -u $statussig -N xosd
-bindsym XF86AudioLowerVolume exec $volumepath/volume -an -d $volumestep -t $statuscmd -u $statussig -N xosd
-bindsym XF86AudioMute        exec $volumepath/volume -amn -t $statuscmd -u $statussig -N xosd
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -an -t $statuscmd -u $statussig -N xosd up $volumestep
+bindsym XF86AudioLowerVolume exec $volumepath/volume -an -t $statuscmd -u $statussig -N xosd down $volumestep
+bindsym XF86AudioMute        exec $volumepath/volume -an -t $statuscmd -u $statussig -N xosd mute
 ```
 
 Then reload [i3wm] with `mod+Shift+r`
