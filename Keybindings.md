@@ -24,9 +24,9 @@ set $statuscmd i3status
 set $statussig SIGUSR1
 
 # Using pulseaudio-utils (append "-s $sinkname" without quotes to override default sink)
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -np -i 5 -t $statuscmd -u $statussig
-bindsym XF86AudioLowerVolume exec $volumepath/volume -np -d 5 -t $statuscmd -u $statussig
-bindsym XF86AudioMute        exec $volumepath/volume -mn -t $statuscmd -u $statussig
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -n -t $statuscmd -u $statussig up 5
+bindsym XF86AudioLowerVolume exec $volumepath/volume -n -t $statuscmd -u $statussig down 5
+bindsym XF86AudioMute        exec $volumepath/volume -n -t $statuscmd -u $statussig mute
 ```
 
 #### amixer
@@ -46,9 +46,9 @@ set $statuscmd i3status
 #   i3status uses SIGUSR1 by default
 set $statussig SIGUSR1
 
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -anp -i 5 -t $statuscmd -u $statussig
-bindsym XF86AudioLowerVolume exec $volumepath/volume -anp -d 5 -t $statuscmd -u $statussig
-bindsym XF86AudioMute        exec $volumepath/volume -amn -t $statuscmd -u $statussig
+bindsym XF86AudioRaiseVolume exec $volumepath/volume -an -t $statuscmd -u $statussig up 5
+bindsym XF86AudioLowerVolume exec $volumepath/volume -an -t $statuscmd -u $statussig down 5
+bindsym XF86AudioMute        exec $volumepath/volume -an -t $statuscmd -u $statussig mute
 ```
 
 ***
@@ -63,14 +63,14 @@ Review the lines below and append to your `~/.config/sxkhd/sxkhdrc`:
 
 ```
 XF86Audio{Mute,LowerVolume,RaiseVolume}
-	~/i3-volume/volume -n{m,d 5,i 5}
+	~/i3-volume/volume -n {mute,down 5,up 5}
 ```
 
 #### amixer
 
 ```
 XF86Audio{Mute,LowerVolume,RaiseVolume}
-	~/i3-volume/volume -an{m,d 5,i 5}
+	~/i3-volume/volume -an {mute,down 5,up 5}
 ```
 
 [i3wm]: https://i3wm.org
