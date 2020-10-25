@@ -34,6 +34,18 @@ Expiration time of notifications for [libnotify]-compatible daemons can be speci
 
 With [xob] you can't specify the expiration with `i3-volume`, instead you must specify the timeout on the `xob` binary itself with the `-t` option.
 
+### Custom paths
+
+The following variables can be set to specify the path to notification programs if not in your `$PATH`:
+
+| Variable | Description |
+| -------- | ----------- |
+| `$DUNSTIFY_PATH` | Path to `dunstify` |
+| `$NOTIFY_SEND_PATH` | Path to `notify-send` |
+| `$XOSD_PATH` | Path to `osd_cat` |
+| `$HERBE_PATH` | Path to `herbe` |
+| `$VOLNOTI_PATH` | Path to `volnoti-show` |
+
 [dunst]: https://dunst-project.org
 [herbe]: https://github.com/dudik/herbe
 [libnotify]: https://developer.gnome.org/libnotify
