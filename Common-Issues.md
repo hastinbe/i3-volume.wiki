@@ -4,6 +4,8 @@
 
 When using `amixer` both your keybindings and statusbar need to be configured with the `-a` option.
 
+***
+
 #### [alsa-utils] won't unmute 
 
 If `pulseaudio` is running. You must disable pulseaudio's auto-respawn and terminate the `pulseaudio` process. Or use [pulseaudio-utils] for unmuting.
