@@ -20,6 +20,12 @@ Change `icon_path` in your `~/.config/dunst/dunstrc` to a path containing larger
 
 **Note** only one notification daemon can be running at the same time. [dunst] can't be running for notifications to go through [notify-osd] and vice-versa.
 
+***
+
+#### wrong volume is showing in the status bar
+
+When using `amixer` both your keybindings and statusbar need to be configured with the `-a` option.
+
 [alsa-utils]: https://alsa.opensrc.org/Alsa-utils
 [pulseaudio-utils]: https://www.freedesktop.org/wiki/Software/PulseAudio/
 [dunst]: https://dunst-project.org
