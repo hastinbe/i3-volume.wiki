@@ -46,6 +46,12 @@ The following variables can be set to specify the path to notification programs 
 | `$HERBE_PATH` | Path to `herbe` |
 | `$VOLNOTI_PATH` | Path to `volnoti-show` |
 
+#### Example
+
+```bash
+env DUNSTIFY_PATH=/path/to/dunst ~/i3-volume/volume -npy -t i3blocks -u SIGRTMIN+10 set 50
+```
+
 [dunst]: https://dunst-project.org
 [herbe]: https://github.com/dudik/herbe
 [libnotify]: https://developer.gnome.org/libnotify
