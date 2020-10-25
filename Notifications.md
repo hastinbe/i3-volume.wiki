@@ -10,9 +10,9 @@ The standard and recommended method is with a [libnotify] compatible notificatio
 | ------------ | ------- | ----- |
 | [[images/notify-osd.png]] | [[images/dunst.png]] | [[images/xob.png]] |
 
-| [xosd] | [herbe] |
-| ------ | ------- |
-| [[images/xosd.png]] | [[images/herbe.png]]
+| [xosd] | [herbe] | [volnoti] |
+| ------ | ------- | --------- |
+| [[images/xosd.png]] | [[images/herbe.png]] | [[images/volnoti.png]]
 
 If you are using [dunst], you may optionally choose to use `dunstify` instead of `notify-send` by specifying the `-y` option.
 
@@ -50,5 +50,6 @@ The following variables can be set to specify the path to notification programs 
 [herbe]: https://github.com/dudik/herbe
 [libnotify]: https://developer.gnome.org/libnotify
 [notify-osd]: https://launchpad.net/notify-osd
+[volnoti]: https://github.com/davidbrazdil/volnoti
 [xob]: https://github.com/florentc/xob
 [xosd]: https://sourceforge.net/projects/libxosd/
