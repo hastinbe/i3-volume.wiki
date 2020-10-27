@@ -14,6 +14,10 @@ The standard and recommended method is with a [libnotify] compatible notificatio
 | ------ | ------- | --------- |
 | [[images/xosd.png]] | [[images/herbe.png]] | [[images/volnoti.png]]
 
+| [kosd] |
+| ------ |
+| [[images/kosd.png]] |
+
 If you are using [dunst], you may optionally choose to use `dunstify` instead of `notify-send` by specifying the `-y` option.
 
 ## Using xob
@@ -27,6 +31,10 @@ If you are using [dunst], you may optionally choose to use `dunstify` instead of
 ## Using herbe
 
 [Read the wiki](https://github.com/hastinbe/i3-volume/wiki/Usage-with-herbe).
+
+## Using KOSD
+
+[Read the wiki](https://github.com/hastinbe/i3-volume/wiki/Usage-with-KOSD).
 
 ### Expiration / Timeout
 
@@ -54,6 +62,7 @@ env DUNSTIFY_PATH=/path/to/dunst ~/i3-volume/volume -npy -t i3blocks -u SIGRTMIN
 
 [dunst]: https://dunst-project.org
 [herbe]: https://github.com/dudik/herbe
+[kosd]: https://store.kde.org/p/1127472/show/page/5
 [libnotify]: https://developer.gnome.org/libnotify
 [notify-osd]: https://launchpad.net/notify-osd
 [volnoti]: https://github.com/davidbrazdil/volnoti
