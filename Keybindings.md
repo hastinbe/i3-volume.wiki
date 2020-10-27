@@ -24,9 +24,9 @@ set $statuscmd i3status
 set $statussig SIGUSR1
 
 # Using pulseaudio-utils (append "-s $sinkname" without quotes to override default sink)
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -n -t $statuscmd -u $statussig up 5
-bindsym XF86AudioLowerVolume exec $volumepath/volume -n -t $statuscmd -u $statussig down 5
-bindsym XF86AudioMute        exec $volumepath/volume -n -t $statuscmd -u $statussig mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig up 5
+bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig down 5
+bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig mute
 ```
 
 #### amixer
@@ -46,9 +46,9 @@ set $statuscmd i3status
 #   i3status uses SIGUSR1 by default
 set $statussig SIGUSR1
 
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -an -t $statuscmd -u $statussig up 5
-bindsym XF86AudioLowerVolume exec $volumepath/volume -an -t $statuscmd -u $statussig down 5
-bindsym XF86AudioMute        exec $volumepath/volume -an -t $statuscmd -u $statussig mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig up 5
+bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig down 5
+bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig mute
 ```
 
 ***

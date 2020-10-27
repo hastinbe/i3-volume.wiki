@@ -4,16 +4,16 @@
 
 ### Example with PulseAudio
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -n -t $statuscmd -u $statussig -N kosd up $volumestep
-bindsym XF86AudioLowerVolume exec $volumepath/volume -n -t $statuscmd -u $statussig -N kosd down $volumestep
-bindsym XF86AudioMute        exec $volumepath/volume -n -t $statuscmd -u $statussig -N kosd mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N kosd up $volumestep
+bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N kosd down $volumestep
+bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N kosd mute
 ```
 
 ### Example with amixer
 ```
-bindsym XF86AudioRaiseVolume exec $volumepath/volume -an -t $statuscmd -u $statussig -N kosd up $volumestep
-bindsym XF86AudioLowerVolume exec $volumepath/volume -an -t $statuscmd -u $statussig -N kosd down $volumestep
-bindsym XF86AudioMute        exec $volumepath/volume -an -t $statuscmd -u $statussig -N kosd mute
+bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N kosd up $volumestep
+bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N kosd down $volumestep
+bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N kosd mute
 ```
 
 Then reload [i3wm] with `mod+Shift+r`
