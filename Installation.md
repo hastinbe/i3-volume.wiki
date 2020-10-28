@@ -10,7 +10,9 @@
 
 Arch Linux users may find PKGBUILD in [aur].
 
-### Manual setup for [i3wm]
+***
+
+### [i3wm]
 
 Clone this repository:
 ``` bash
@@ -33,6 +35,36 @@ cat i3volume-alsa.conf >> ~/.config/i3/config
 
 Reload [i3wm] by pressing `mod+Shift+r` and use the volume keys on your keyboard.
 
+***
+
+### [polybar]
+
+Clone this repository:
+``` bash
+git clone https://github.com/hastinbe/i3-volume.git ~/i3-volume
+```
+
+Add the following module entry to your polybar config:
+```ini
+[module/i3-volume]
+type = custom/script
+tail = true
+label = %output%
+exec = ~/i3-volume/volume listen "%i %v %p\n"
+scroll-up = ~/i3-volume/volume up
+scroll-down = ~/i3-volume/volume down
+click-left = ~/i3-volume/volume mute
+click-right = exec pavucontrol &
+```
+
+Don't forget to specify where to put the module. Example:
+```ini
+modules-right = i3-volume
+```
+
+And lastly, restart [polybar].
+***
+
 ### Notifications
 
 `i3-volume` supports several different programs for on-screen notifications. Including but not limited to [dunst] and [notify-osd]. [Read more](Notifications)
@@ -42,5 +74,6 @@ Reload [i3wm] by pressing `mod+Shift+r` and use the volume keys on your keyboard
 [dunst]: https://dunst-project.org
 [i3wm]: https://i3wm.org
 [notify-osd]: https://launchpad.net/notify-osd
+[polybar]: https://github.com/polybar/polybar
 [pulseaudio-utils]: https://www.freedesktop.org/wiki/Software/PulseAudio/
 
