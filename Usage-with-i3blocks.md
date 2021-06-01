@@ -3,7 +3,7 @@
 ```
 [i3volume]
 label=
-command=~/i3-volume/volume -o i3blocks
+command=~/i3-volume/volume output i3blocks
 interval=once
 signal=10
 color=#b8bb26
