@@ -1,4 +1,4 @@
-`i3-volume` can be used wit [i3blocks] as a blocklet. The following is a sample configuration section for your `~/.config/i3blocks/config`:
+`i3-volume` can be used with [i3blocks] as a blocklet. The following is a sample configuration section for your `~/.config/i3blocks/config`:
 
 ```
 [i3volume]
