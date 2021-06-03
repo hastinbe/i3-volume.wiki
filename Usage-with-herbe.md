@@ -11,8 +11,8 @@ bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -n -t $stat
 
 ### Example with amixer
 ```
-bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -an -i $volumestep -t $statuscmd -u $statussig -N herbe
-bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -an -d $volumestep -t $statuscmd -u $statussig -N herbe
+bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -an -i $volumestep -t $statuscmd -u $statussig -N herbe up $volumestep
+bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -an -d $volumestep -t $statuscmd -u $statussig -N herbe down $volumestep
 bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N herbe mute
 ```
 
