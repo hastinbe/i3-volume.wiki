@@ -4,6 +4,7 @@
 [[block]]
 block = "custom"
 command = "~/i3-volume/volume output \"%i %v %p\n\""
+on_click = "~/i3-volume/volume mute"
 signal = 10
 ```
 
