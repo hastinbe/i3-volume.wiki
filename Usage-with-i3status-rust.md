@@ -11,6 +11,7 @@ If using one of the example keybinding configs in the [Installation](Installatio
 
 ```
 set $statuscmd i3status-rs
+set $statussig SIGRTMIN+10
 ```
 
 **NOTE** `$statuscmd` is the name of the statusbar executable, NOT the path to it. `i3-volume` uses `pkill` to send signals to the process using this name.
