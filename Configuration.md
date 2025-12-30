@@ -65,14 +65,20 @@ SIGNAL="SIGRTMIN+10"
 
 ```bash
 # Default sink name (optional)
+# Use 'volume list sinks' to see available sink names
+# Note: PipeWire node names often start with "alsa_output" or "alsa_input"
+# but this is just the naming convention - PipeWire handles all audio control
 NODE_NAME="alsa_output.pci-0000_00_1f.3.analog-stereo"
 
 # Default source name (optional)
+# Use 'volume list sources' to see available source names
 SOURCE_NAME="alsa_input.pci-0000_00_1f.3.analog-stereo"
 
 # Node aliases (customize for your audio devices)
+# Can be keyed by node ID, name, or nick
 NODE_ALIASES[ALC287 Analog]="Speakers"
 NODE_ALIASES[USB Audio]="USB Headphones"
+NODE_ALIASES[alsa_output.pci-0000_00_1f.3.analog-stereo]="Built-in Speakers"
 
 # Port aliases (customize for your ports)
 PORT_ALIASES[analog-output-speaker]="Speaker"
@@ -103,7 +109,7 @@ This will show you:
 - Sink name (e.g., `alsa_output.pci-0000_00_1f.3.analog-stereo`)
 - Sink nick (e.g., `ALC287 Analog`)
 
-You can use any of these identifiers in your per-sink configuration.
+You can use any of these identifiers (ID, name, or nick) in your per-sink configuration.
 
 ### Supported Per-Sink Settings
 
@@ -185,6 +191,7 @@ SINK_DEFAULT_STEP[USB Audio]=2
 SINK_DISPLAY_NOTIFICATIONS[USB Audio]=false
 
 # Speakers configuration
+# Note: Use 'volume list sinks' to find the correct sink identifier for your system
 SINK_MAX_VOL[alsa_output.pci-0000_00_1f.3.analog-stereo]=100
 SINK_DEFAULT_STEP[alsa_output.pci-0000_00_1f.3.analog-stereo]=10
 SINK_DISPLAY_NOTIFICATIONS[alsa_output.pci-0000_00_1f.3.analog-stereo]=true
