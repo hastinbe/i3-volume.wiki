@@ -250,5 +250,6 @@ volume -D 10 up
 
 - [Installation](Installation) - Installation instructions
 - [Notifications](Notifications) - Notification method details
+- [Plugins](Plugins) - Custom plugin development
 - [Usage with i3blocks](Usage-with-i3blocks) - i3blocks integration
 

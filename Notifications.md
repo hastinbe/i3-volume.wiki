@@ -36,6 +36,12 @@ If you are using [dunst], you may optionally choose to use `dunstify` instead of
 
 [Read the wiki](https://github.com/hastinbe/i3-volume/wiki/Usage-with-KOSD).
 
+## Custom Notification Plugins
+
+`i3-volume` supports a plugin system that allows you to create custom notification methods. This is useful for integrating with custom notification services, webhooks, or any other notification system.
+
+[Read the Plugins documentation](https://github.com/hastinbe/i3-volume/wiki/Plugins) for detailed information on creating custom notification plugins.
+
 ### Expiration / Timeout
 
 Expiration time of notifications for [libnotify]-compatible daemons can be specified using the `-e <time_in_milliseconds>` option. Default is 1500 ms. (Ubuntu's Notify OSD and GNOME Shell both ignore the expiration parameter.) It can also be used with [xosd].
