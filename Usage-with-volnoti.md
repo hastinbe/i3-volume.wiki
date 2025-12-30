@@ -2,18 +2,12 @@
 
 ![volnoti notifications](images/volnoti.png)
 
-### Example with PulseAudio
+`i3-volume` uses PipeWire/WirePlumber for audio control:
+
 ```
 bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N volnoti up $volumestep
 bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N volnoti down $volumestep
 bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -n -t $statuscmd -u $statussig -N volnoti mute
-```
-
-### Example with amixer
-```
-bindsym XF86AudioRaiseVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N volnoti up $volumestep
-bindsym XF86AudioLowerVolume exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N volnoti down $volumestep
-bindsym XF86AudioMute        exec --no-startup-id $volumepath/volume -an -t $statuscmd -u $statussig -N volnoti mute
 ```
 
 Then reload [i3wm] with `mod+Shift+r`
