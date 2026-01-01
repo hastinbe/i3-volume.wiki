@@ -42,13 +42,20 @@ NOTIFICATION_GROUP=true
 
 ```bash
 # Default step size for volume changes (default: 5)
+# Can be a decimal value (e.g., 2.5)
 DEFAULT_STEP=10
 
-# Maximum volume limit (optional)
+# Maximum volume limit (optional, default: 100)
+# Prevents volume from exceeding this value
 MAX_VOL=120
 
 # Fade duration in milliseconds for volume changes (optional)
+# When set, up/down/set/mute commands will fade smoothly
 FADE_DURATION=500
+
+# Volume display unit (default: percent)
+# Options: percent, db
+VOLUME_DISPLAY_UNIT="percent"
 ```
 
 ### Status Bar Integration
@@ -113,6 +120,13 @@ You can use any of these identifiers (ID, name, or nick) in your per-sink config
 
 ### Supported Per-Sink Settings
 
+The following settings can be configured per sink:
+
+- `SINK_MAX_VOL[sink_identifier]` - Maximum volume limit
+- `SINK_DEFAULT_STEP[sink_identifier]` - Default step size
+- `SINK_DISPLAY_NOTIFICATIONS[sink_identifier]` - Enable/disable notifications
+- `SINK_BALANCE[sink_identifier]` - Balance setting (-100 to +100)
+
 #### SINK_MAX_VOL
 
 Set different maximum volume limits for different devices:
@@ -164,6 +178,24 @@ SINK_DISPLAY_NOTIFICATIONS[alsa_output.pci-0000_00_1f.3.analog-stereo]=true
 SINK_DISPLAY_NOTIFICATIONS[Speakers]=true
 ```
 
+#### SINK_BALANCE
+
+Set different balance settings per device:
+
+```bash
+# Global default (centered)
+# Balance range: -100 (left) to +100 (right), 0 is centered
+
+# Headphones: centered
+SINK_BALANCE[USB Audio]=0
+
+# Speakers: slightly left (compensate for quieter left speaker)
+SINK_BALANCE[Speakers]=-5
+
+# Another device: full right
+SINK_BALANCE[External DAC]=100
+```
+
 ### Complete Example
 
 Here's a complete example configuration file with per-sink settings:
@@ -189,12 +221,14 @@ SIGNAL="SIGRTMIN+10"
 SINK_MAX_VOL[USB Audio]=150
 SINK_DEFAULT_STEP[USB Audio]=2
 SINK_DISPLAY_NOTIFICATIONS[USB Audio]=false
+SINK_BALANCE[USB Audio]=0
 
 # Speakers configuration
 # Note: Use 'volume list sinks' to find the correct sink identifier for your system
 SINK_MAX_VOL[alsa_output.pci-0000_00_1f.3.analog-stereo]=100
 SINK_DEFAULT_STEP[alsa_output.pci-0000_00_1f.3.analog-stereo]=10
 SINK_DISPLAY_NOTIFICATIONS[alsa_output.pci-0000_00_1f.3.analog-stereo]=true
+SINK_BALANCE[alsa_output.pci-0000_00_1f.3.analog-stereo]=-5
 ```
 
 ## Configuration File Includes
@@ -251,6 +285,90 @@ Some command-line options automatically save values to your config file:
 volume -D 10 up
 
 # This saves DEFAULT_STEP=10 to your config file
+```
+
+**Note**: Only the `-D` option (default step size) currently auto-saves to the config file. Other settings must be manually added to the config file.
+
+## Complete Configuration Reference
+
+For a complete list of all configurable variables, run:
+
+```bash
+volume config docs
+```
+
+This will show:
+- All available configuration variables
+- Default values
+- Valid value ranges
+- Descriptions for each variable
+
+## Common Configuration Patterns
+
+### Minimal Setup
+
+```bash
+# Just enable notifications
+DISPLAY_NOTIFICATIONS=true
+NOTIFICATION_METHOD="dunst"
+```
+
+### i3blocks Integration
+
+```bash
+# i3blocks with dunst notifications
+STATUSLINE="i3blocks"
+SIGNAL="SIGRTMIN+10"
+NOTIFICATION_METHOD="dunst"
+USE_DUNSTIFY=true
+DISPLAY_NOTIFICATIONS=true
+USE_FULLCOLOR_ICONS=true
+```
+
+### Headphones-Optimized
+
+```bash
+# Larger max volume, smaller steps, no notifications
+DEFAULT_STEP=2
+MAX_VOL=150
+DISPLAY_NOTIFICATIONS=false
+```
+
+### Multi-Device Setup
+
+```bash
+# Global defaults
+DEFAULT_STEP=5
+MAX_VOL=100
+DISPLAY_NOTIFICATIONS=true
+
+# Headphones: louder, finer control, no notifications
+SINK_MAX_VOL[USB Audio]=150
+SINK_DEFAULT_STEP[USB Audio]=2
+SINK_DISPLAY_NOTIFICATIONS[USB Audio]=false
+
+# Speakers: limited, larger steps, with notifications
+SINK_MAX_VOL[Speakers]=100
+SINK_DEFAULT_STEP[Speakers]=10
+SINK_DISPLAY_NOTIFICATIONS[Speakers]=true
+```
+
+### Advanced Features
+
+```bash
+# Enable all advanced features
+DEFAULT_STEP=5
+MAX_VOL=100
+FADE_DURATION=500
+VOLUME_DISPLAY_UNIT="percent"
+DISPLAY_NOTIFICATIONS=true
+NOTIFICATION_METHOD="dunst"
+USE_DUNSTIFY=true
+USE_FULLCOLOR_ICONS=true
+SHOW_VOLUME_PROGRESS=true
+PROGRESS_PLACEMENT="body"
+EXPIRES=2000
+NOTIFICATION_GROUP=true
 ```
 
 ## See Also
