@@ -87,6 +87,7 @@
 - Volume normalization
 - Volume history and undo
 - Dry-run mode for testing commands
+- Logging and debug mode for troubleshooting
 
 ## Quick Navigation
 

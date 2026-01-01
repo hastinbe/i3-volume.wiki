@@ -19,6 +19,7 @@ This page documents the features available in `i3-volume`, including recently ad
 - [Volume History and Undo](#volume-history-and-undo)
 - [Exit Codes](#exit-codes)
 - [Dry-Run Mode](#dry-run-mode)
+- [Logging and Debug Mode](#logging-and-debug-mode)
 - [Plugin System](#plugin-system)
 - [Output Formats](#output-formats)
 - [Per-Sink Configuration](#per-sink-configuration)
@@ -847,6 +848,136 @@ $ volume -d mute
 [DRY-RUN]   New state: unmuted
 [DRY-RUN]   Current volume: 63.00%
 ```
+
+## Logging and Debug Mode
+
+Log operations to a file or syslog for troubleshooting and usage analytics. Debug mode provides verbose logging with additional details about operations.
+
+### Commands
+
+- `--log [file|syslog]` - Enable logging to a file or syslog (defaults to syslog if no file specified)
+- `--debug` - Enable debug mode with verbose logging (requires --log)
+
+### How It Works
+
+When logging is enabled, `i3-volume` records:
+- Command executions with arguments
+- Volume operations (increase, decrease, set) with before/after values
+- Mute toggle operations
+- Node/sink information
+- Operation details and calculations (in debug mode)
+
+Logs include timestamps and log levels (DEBUG, INFO, WARNING, ERROR).
+
+### Logging to Syslog
+
+Log to system syslog (useful for system-wide logging):
+
+```bash
+# Log to syslog (default when --log used without file)
+volume --log up 5
+
+# Explicitly specify syslog
+volume --log syslog up 5
+```
+
+View syslog entries:
+
+```bash
+# View recent i3-volume logs
+journalctl --user -u i3-volume -n 50
+
+# Follow logs in real-time
+journalctl --user -u i3-volume -f
+```
+
+### Logging to Custom File
+
+Log to a custom file for local debugging:
+
+```bash
+# Log to custom file
+volume --log /tmp/volume.log up 5
+
+# Log to file in config directory
+volume --log ~/.config/i3-volume/volume.log up 5
+```
+
+The log file is created automatically if it doesn't exist. Directory structure is created as needed.
+
+### Debug Mode
+
+Enable debug mode for verbose logging with additional details:
+
+```bash
+# Debug mode with syslog
+volume --log --debug up 5
+
+# Debug mode with custom file
+volume --log /tmp/debug.log --debug up 5
+```
+
+Debug mode includes:
+- Full command details
+- Volume calculation steps
+- Internal state information
+- Additional diagnostic data
+
+### Examples
+
+```bash
+# Basic logging to syslog
+volume --log up 5
+
+# Log to file
+volume --log /tmp/volume.log list sinks
+
+# Debug mode with file logging
+volume --log /tmp/debug.log --debug set 50
+
+# Log volume operations with notifications
+volume --log /tmp/volume.log -n up 10
+
+# Log all operations during troubleshooting
+volume --log ~/.local/share/i3-volume/debug.log --debug mute
+```
+
+### Log Format
+
+Log entries follow this format:
+
+```
+[YYYY-MM-DD HH:MM:SS] [LEVEL] message details
+```
+
+Example log entries:
+
+```
+[2026-01-01 13:30:14] [INFO] i3-volume started PID: 3684949 Arguments: --log /tmp/test.log --debug up 5
+[2026-01-01 13:30:14] [DEBUG] Debug mode enabled
+[2026-01-01 13:30:14] [INFO] Command: up 5
+[2026-01-01 13:30:14] [DEBUG] Full command: up 5
+[2026-01-01 13:30:14] [INFO] Volume operation: set_volume node: sink 52 operation: increase by 5 current: 90.00%
+[2026-01-01 13:30:14] [INFO] Volume changed successfully node: sink 52 from: 90.00% to: 95.00%
+```
+
+### Use Cases
+
+- **Troubleshooting**: Track what commands are being executed and their results
+- **Usage Analytics**: Understand how the tool is being used
+- **Debugging**: Debug mode provides detailed information about internal operations
+- **Audit Trail**: Keep a record of volume changes for system administration
+- **Script Integration**: Monitor volume operations in automated scripts
+
+### Tips
+
+- Use syslog for system-wide logging that integrates with your logging infrastructure
+- Use custom files for temporary debugging sessions
+- Enable debug mode only when needed, as it generates more verbose output
+- Rotate log files regularly to prevent them from growing too large
+- Combine with `-v` (verbose) option for maximum diagnostic information
+
+**Related:** [Common Issues](Common-Issues) - Troubleshooting guide
 
 ## Plugin System
 

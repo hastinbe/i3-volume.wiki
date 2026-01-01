@@ -429,12 +429,14 @@ Yes! You can create systemd user services or timers. See [Tips & Tricks](Tips-an
 
 ### How do I debug issues?
 
-Use verbose mode and check exit codes:
+Use verbose mode, logging, and check exit codes:
 
 ```bash
-volume -v up 5              # Verbose output
-volume --exit-code           # Exit code information
-volume config validate       # Validate configuration
+volume -v up 5                    # Verbose output
+volume --log /tmp/debug.log up 5  # Log operations to file
+volume --log --debug up 5         # Debug mode with verbose logging
+volume --exit-code                # Exit code information
+volume config validate            # Validate configuration
 ```
 
 ## Diagnostic Commands
@@ -491,6 +493,15 @@ volume config docs
 # Verbose mode
 volume -v up 5
 
+# Logging to file
+volume --log /tmp/volume.log up 5
+
+# Debug mode with logging
+volume --log /tmp/debug.log --debug up 5
+
+# Log to syslog
+volume --log syslog up 5
+
 # Check exit codes
 volume --exit-code
 
@@ -499,6 +510,20 @@ volume -s "<sink_name>" up 5
 
 # Monitor volume changes
 volume listen --watch
+```
+
+### Viewing Logs
+
+If you've enabled logging, you can view the logs:
+
+```bash
+# View file logs
+cat /tmp/volume.log
+tail -f /tmp/volume.log  # Follow logs in real-time
+
+# View syslog entries
+journalctl --user -u i3-volume -n 50
+journalctl --user -u i3-volume -f  # Follow in real-time
 ```
 
 ### Check Integration
