@@ -86,6 +86,7 @@
 - Balance control
 - Volume normalization
 - Volume history and undo
+- Dry-run mode for testing commands
 
 ## Quick Navigation
 

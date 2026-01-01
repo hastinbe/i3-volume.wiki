@@ -18,6 +18,7 @@ This page documents the features available in `i3-volume`, including recently ad
 - [Volume Normalization](#volume-normalization)
 - [Volume History and Undo](#volume-history-and-undo)
 - [Exit Codes](#exit-codes)
+- [Dry-Run Mode](#dry-run-mode)
 - [Plugin System](#plugin-system)
 - [Output Formats](#output-formats)
 - [Per-Sink Configuration](#per-sink-configuration)
@@ -748,6 +749,104 @@ fi
 - **Conditional logic**: Different actions based on command success/failure
 - **Debugging**: Identify specific error conditions
 - **Automation**: Build robust automation scripts with proper error handling
+
+## Dry-Run Mode
+
+Test volume commands without actually executing them. Useful for debugging, understanding behavior, and verifying commands before running them.
+
+### Commands
+
+- `-d, --dry-run` - Show what would happen without executing
+
+### How It Works
+
+When dry-run mode is enabled, `i3-volume` shows detailed information about what would happen:
+- Current volume/state
+- Target volume/state
+- Calculated values and conversions
+- Sink selections
+- Operation details
+- Constraints (max volume, etc.)
+
+No actual volume changes are made in dry-run mode.
+
+### Examples
+
+```bash
+# Test volume increase
+volume -d up 10
+# Shows: current volume, target volume, operation details
+
+# Test volume set with dB
+volume --dry-run set -6dB
+# Shows: current volume in % and dB, target volume in % and dB
+
+# Test mute toggle
+volume -d mute
+# Shows: current mute state, new mute state
+
+# Test sink switching
+volume -d switch
+# Shows: current sink, target sink
+
+# Test with fade
+volume -d -f 1000 up 10
+# Shows: fade parameters, duration, steps
+
+# Test microphone commands
+volume -d mic mute
+# Shows: current mic state, new state
+
+# Test multi-sink operations
+volume -d -a set 50
+# Shows: operations for all sinks
+```
+
+### What's Displayed
+
+Dry-run output includes:
+- **Sink Information**: Which sink would be affected
+- **Current State**: Current volume, mute state, etc.
+- **Target State**: What the new state would be
+- **Calculations**: How values are calculated (for relative operations)
+- **Constraints**: Max volume limits, step sizes, etc.
+- **Operation Details**: Type of operation (increase, decrease, set, etc.)
+- **Fade Information**: Duration, steps, timing (when applicable)
+- **dB Conversions**: Both percentage and dB values (when applicable)
+
+### Use Cases
+
+- **Debugging**: Understand why a command isn't working as expected
+- **Testing**: Verify commands before running them in scripts
+- **Learning**: See how volume calculations work
+- **Troubleshooting**: Check sink selection and constraints
+- **Script Development**: Test commands without affecting volume
+
+### Example Output
+
+```bash
+$ volume -d up 10
+[DRY-RUN] Would set volume on ALC287 Analog
+[DRY-RUN]   Current volume: 63.00%
+[DRY-RUN]   Input: 10%
+[DRY-RUN]   Operation: increase by 10%
+[DRY-RUN]   Target volume: 73.00%
+[DRY-RUN]   Max volume: 1000%
+
+$ volume --dry-run set -6dB
+[DRY-RUN] Would set volume on ALC287 Analog
+[DRY-RUN]   Current volume: 63.00%
+[DRY-RUN]   Input: -6dB (db)
+[DRY-RUN]   Current: 63.00% (-4.01dB)
+[DRY-RUN]   Target: 50.12% (-6.00dB)
+[DRY-RUN]   Max volume: 1000%
+
+$ volume -d mute
+[DRY-RUN] Would toggle mute on ALC287 Analog
+[DRY-RUN]   Current state: muted
+[DRY-RUN]   New state: unmuted
+[DRY-RUN]   Current volume: 63.00%
+```
 
 ## Plugin System
 

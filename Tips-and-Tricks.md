@@ -327,6 +327,27 @@ fi
 
 ## Troubleshooting Tips
 
+### Dry-Run Mode for Testing
+
+Use dry-run mode to test commands without actually changing volume:
+
+```bash
+# Test what would happen
+volume -d up 10
+volume --dry-run set 50
+volume -d switch
+
+# See calculated values and constraints
+volume -d set -6dB
+volume -d -f 1000 up 5
+```
+
+This is especially useful when:
+- Debugging why a command isn't working
+- Testing commands in scripts before running them
+- Understanding how volume calculations work
+- Verifying sink selection and constraints
+
 ### Verbose Mode
 
 Use verbose mode to see what's happening:
