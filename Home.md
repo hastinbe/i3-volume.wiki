@@ -71,7 +71,7 @@
 
 ## What's New
 
-`i3-volume` now uses **PipeWire/WirePlumber** for audio control. See the [Features](Features) page for all available capabilities including:
+**v4.0.0** - `i3-volume` now uses **PipeWire/WirePlumber** for audio control. See the [Features](Features) page for all available capabilities including:
 
 - Per-application volume control
 - Volume profiles and presets
