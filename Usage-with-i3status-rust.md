@@ -3,13 +3,35 @@
 ```
 [[block]]
 block = "custom"
-command = "~/i3-volume/volume output \"%i %v %p\n\""
-on_click = "~/i3-volume/volume mute"
 signal = 10
+interval = "once"
+# Material icons: ,󰕾,󰕿,󰖀
+command = "~/i3-volume/volume -j \",󰕾,󰕿,󰖀\" output \"%i %n %c%v %p \n\""
+# FontAwesome icons: 󰖁,,,
+# Example icons: 🔇,🔊,🔊,🔉
+
+[[block.click]]
+button = "left"
+cmd = "~/i3-volume/volume mute"
+
+[[block.click]]
+button = "wheel_up"
+cmd = "~/i3-volume/volume up"
+
+[[block.click]]
+button = "wheel_down"
+cmd = "~/i3-volume/volume down"
 ```
 
-If using one of the example keybinding configs in the [Installation](Installation) instructions, in your `~/.config/i3/config`:
+**Note:** Replace `~/i3-volume/volume` with the actual path to your `i3-volume` script.
 
+**If using i3-volume's config (eg: `~/.config/i3-volume/config`)**:
+```
+STATUSLINE="i3status-rs"
+SIGNAL="SIGRTMIN+10"
+```
+
+**If using one of the example keybinding configs in the [Installation](Installation) instructions, in your `~/.config/i3/config`**:
 ```
 set $statuscmd i3status-rs
 set $statussig SIGRTMIN+10
